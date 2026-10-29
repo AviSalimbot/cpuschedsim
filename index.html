@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU Scheduling Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><h1>CPU Scheduling Simulator</h1></header>
+
+  <main class="grid">
+    <section class="panel" aria-labelledby="h-settings">
+      <h2 id="h-settings">1. Algorithm settings</h2>
+      <div class="field">
+        <label for="algo">Algorithm</label>
+        <select id="algo">
+          <option value="FCFS">First-Come, First-Served (FCFS)</option>
+          <option value="SJF">Shortest-Job-First (SJF)</option>
+          <option value="RR">Round Robin (RR)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="quantum">Time quantum</label>
+        <input id="quantum" type="number" min="1" step="1" placeholder="RR only" disabled>
+      </div>
+      <div class="actions">
+        <button id="run" class="btn green">Run</button>
+        <button id="reset" class="btn red">Reset</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-gantt">
+      <h2 id="h-gantt">3. Gantt chart</h2>
+      <div id="gantt" class="gantt empty">Run a simulation to see the schedule.</div>
+      <p class="note">Colors mark processes. Gray blocks are idle time. Numbers show time markers.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-input">
+      <h2 id="h-input">2. Input table</h2>
+      <table id="input-table">
+        <thead><tr><th>Process ID</th><th>Arrival</th><th>Burst</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="actions">
+        <button id="add" class="btn blue">Add row</button>
+        <button id="delete" class="btn red">Delete last</button>
+        <button id="upload" class="btn yellow">Upload CSV</button>
+        <input id="csv" type="file" accept=".csv,text/csv" hidden>
+      </div>
+      <div id="msg" class="msg" role="alert" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-metrics">
+      <h2 id="h-metrics">4. Performance metrics</h2>
+      <table id="metrics">
+        <thead><tr><th>PID</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr></thead>
+        <tbody><tr><td colspan="6" class="empty">No results yet.</td></tr></tbody>
+      </table>
+      <div id="averages" class="averages" hidden></div>
+      <p class="note">TAT = Completion Time &minus; Arrival Time<br>WT = Turnaround Time &minus; Burst Time</p>
+    </section>
+  </main>
+
+  <script src="js/algorithms.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
