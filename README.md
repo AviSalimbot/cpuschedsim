@@ -43,3 +43,7 @@ Foundation and design stage. The UI wireframe is complete, and the GitHub reposi
 ## Getting Started
 
 Setup instructions will be added once the base files are in place.
+
+## Run
+
+In the root folder, run 'open index.html'
