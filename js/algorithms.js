@@ -1,6 +1,6 @@
 /* Scheduling algorithms. Pure functions, no DOM access.
- * Input:  procs = [{pid, at, bt}]  (integers)
- * Output: { gantt: [{pid, start, end}], results: [{pid, at, bt, ct, tat, wt}], avgTat, avgWt }
+ * Input:  procs = [{pid, at, bt, pr}]  (integers; pr: lower number = higher priority)
+ * Output: { gantt: [{pid, start, end}], results: [{pid, at, bt, pr, ct, tat, wt}], avgTat, avgWt }
  * Idle time is a gantt entry with pid === "IDLE". Results keep input order. */
 (function (root) {
   'use strict';
@@ -14,7 +14,7 @@
   function finish(procs, gantt, ct) {
     var results = procs.map(function (p) {
       var c = ct[p.pid], tat = c - p.at;
-      return { pid: p.pid, at: p.at, bt: p.bt, ct: c, tat: tat, wt: tat - p.bt };
+      return { pid: p.pid, at: p.at, bt: p.bt, pr: p.pr, ct: c, tat: tat, wt: tat - p.bt };
     });
     var n = results.length || 1;
     var sum = function (k) { return results.reduce(function (s, r) { return s + r[k]; }, 0); };
@@ -60,6 +60,17 @@
     });
   }
 
+  // Non-preemptive priority. Lower number wins; ties go to earlier arrival, then input order.
+  function priority(procs) {
+    return nonPreemptive(procs, function (ready) {
+      return ready.reduce(function (a, b) {
+        if (b.p.pr !== a.p.pr) return b.p.pr < a.p.pr ? b : a;
+        if (b.p.at !== a.p.at) return b.p.at < a.p.at ? b : a;
+        return b.i < a.i ? b : a;
+      });
+    });
+  }
+
   // Round Robin. New arrivals are queued before a preempted process is re-queued.
   function rr(procs, quantum) {
     var order = procs.map(function (p, i) { return { p: p, i: i, rem: p.bt }; })
@@ -93,11 +104,12 @@
   function run(algo, procs, quantum) {
     if (algo === 'FCFS') return fcfs(procs);
     if (algo === 'SJF') return sjf(procs);
+    if (algo === 'PRIORITY') return priority(procs);
     if (algo === 'RR') return rr(procs, quantum);
     throw new Error('Unknown algorithm: ' + algo);
   }
 
-  var api = { fcfs: fcfs, sjf: sjf, rr: rr, run: run };
+  var api = { fcfs: fcfs, sjf: sjf, priority: priority, rr: rr, run: run };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Scheduler = api;
 })(typeof window !== 'undefined' ? window : this);

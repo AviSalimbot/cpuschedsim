@@ -39,7 +39,7 @@
     <section class="panel" aria-labelledby="h-input">
       <h2 id="h-input">2. Input table</h2>
       <table id="input-table">
-        <thead><tr><th>Process ID</th><th>Arrival</th><th>Burst</th><th></th></tr></thead>
+        <thead><tr><th>Process ID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead>
         <tbody></tbody>
       </table>
       <div class="actions">
@@ -48,14 +48,15 @@
         <button id="upload" class="btn yellow">Upload CSV</button>
         <input id="csv" type="file" accept=".csv,text/csv" hidden>
       </div>
+      <p class="note">Priority: a lower number means a higher priority. Used only by the Priority algorithm.</p>
       <div id="msg" class="msg" role="alert" aria-live="polite"></div>
     </section>
 
     <section class="panel" aria-labelledby="h-metrics">
       <h2 id="h-metrics">4. Performance metrics</h2>
       <table id="metrics">
-        <thead><tr><th>PID</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr></thead>
-        <tbody><tr><td colspan="6" class="empty">No results yet.</td></tr></tbody>
+        <thead><tr><th>PID</th><th>AT</th><th>BT</th><th>PR</th><th>CT</th><th>TAT</th><th>WT</th></tr></thead>
+        <tbody><tr><td colspan="7" class="empty">No results yet.</td></tr></tbody>
       </table>
       <div id="averages" class="averages" hidden></div>
       <p class="note">TAT = Completion Time &minus; Arrival Time<br>WT = Turnaround Time &minus; Burst Time</p>

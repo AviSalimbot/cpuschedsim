@@ -15,17 +15,18 @@ Foundation and design stage. The UI wireframe is complete, and the GitHub reposi
 
 ## Features
 
-- Input table for processes with Process ID, Arrival Time, and Burst Time
+- Input table for processes with Process ID, Arrival Time, Burst Time, and Priority (lower number = higher priority)
 - Add, delete, and CSV upload of process rows
 - Input validation with on-screen error messages (e.g., burst time must be greater than 0)
 - Gantt chart visualization of the schedule, color-coded per process, showing idle time
-- Performance metrics per process: Arrival Time (AT), Burst Time (BT), Completion Time (CT), Turnaround Time (TAT), and Waiting Time (WT)
+- Performance metrics per process: Arrival Time (AT), Burst Time (BT), Priority (PR), Completion Time (CT), Turnaround Time (TAT), and Waiting Time (WT)
 - Averages of TAT and WT across all processes
 
 ## Scheduling Algorithms
 
 - First-Come, First-Served (FCFS), non-preemptive
 - Shortest-Job-First (SJF), non-preemptive
+- Priority, non-preemptive (lower number = higher priority; ties go to earlier arrival)
 - Round Robin (RR), preemptive (requires a time quantum)
 
 ## Tech Stack
@@ -37,7 +38,7 @@ Foundation and design stage. The UI wireframe is complete, and the GitHub reposi
 ## Task Delegation
 
 - **Estrada:** UI design, input table, Gantt chart rendering, and input validation
-- **Salimbot:** Core algorithm logic (FCFS, SJF, RR), ready queue management, and TAT/WT calculations
+- **Salimbot:** Core algorithm logic (FCFS, SJF, Priority, RR), ready queue management, and TAT/WT calculations
 - **Both:** Testing the simulator together
 
 ## Getting Started
