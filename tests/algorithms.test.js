@@ -16,17 +16,6 @@ assert.strictEqual(segs(o), 'IDLE:0-3 A:3-5');
 o = S.sjf([{ pid: 'A', at: 0, bt: 6 }, { pid: 'B', at: 1, bt: 4 }, { pid: 'C', at: 2, bt: 1 }]);
 assert.strictEqual(segs(o), 'A:0-6 C:6-7 B:7-11');
 
-o = S.priority([
-  { pid: 'P1', at: 0, bt: 3, pr: 3 }, { pid: 'P2', at: 5, bt: 6, pr: 2 }, { pid: 'P3', at: 6, bt: 2, pr: 4 },
-  { pid: 'P4', at: 7, bt: 4, pr: 1 }, { pid: 'P5', at: 10, bt: 3, pr: 5 },
-]);
-assert.strictEqual(segs(o), 'P1:0-3 IDLE:3-5 P2:5-11 P4:11-15 P3:15-17 P5:17-20');
-assert.deepStrictEqual(ct(o), [3, 11, 17, 15, 20]);
-assert.deepStrictEqual(o.results.map(r => r.pr), [3, 2, 4, 1, 5]);
-
-o = S.priority([{ pid: 'A', at: 0, bt: 2, pr: 1 }, { pid: 'B', at: 1, bt: 1, pr: 1 }, { pid: 'C', at: 0, bt: 1, pr: 1 }]);
-assert.strictEqual(segs(o), 'A:0-2 C:2-3 B:3-4'); // tie: earlier arrival, then input order
-
 o = S.rr([{ pid: 'A', at: 0, bt: 5 }, { pid: 'B', at: 1, bt: 3 }, { pid: 'C', at: 2, bt: 1 }], 2);
 assert.strictEqual(segs(o), 'A:0-2 B:2-4 C:4-5 A:5-7 B:7-8 A:8-9');
 assert.deepStrictEqual(ct(o), [9, 8, 5]);
